@@ -1,6 +1,9 @@
 package duke;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -28,5 +31,36 @@ public class DialogBox extends HBox {
         displayPicture.setFitHeight(AVATAR_SIZE);
         setAlignment(Pos.TOP_RIGHT);
         getChildren().addAll(text, displayPicture);
+    }
+
+    /**
+     * Creates a right-aligned dialog box for a user message.
+     *
+     * @param message the message to display.
+     * @param image the user's avatar image.
+     * @return the user dialog box.
+     */
+    public static DialogBox getUserDialog(String message, Image image) {
+        return new DialogBox(message, image);
+    }
+
+    /**
+     * Creates a left-aligned dialog box for a Duke message.
+     *
+     * @param message the message to display.
+     * @param image Duke's avatar image.
+     * @return the Duke dialog box.
+     */
+    public static DialogBox getDukeDialog(String message, Image image) {
+        DialogBox dialogBox = new DialogBox(message, image);
+        dialogBox.flip();
+        return dialogBox;
+    }
+
+    private void flip() {
+        setAlignment(Pos.TOP_LEFT);
+        ObservableList<Node> children = FXCollections.observableArrayList(getChildren());
+        FXCollections.reverse(children);
+        getChildren().setAll(children);
     }
 }
