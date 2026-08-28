@@ -14,8 +14,8 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
 
-    private static final double WINDOW_WIDTH = 400.0;
-    private static final double WINDOW_HEIGHT = 600.0;
+    private static final double MINIMUM_WINDOW_WIDTH = 417.0;
+    private static final double MINIMUM_WINDOW_HEIGHT = 220.0;
 
     private final Duke duke = new Duke();
 
@@ -35,9 +35,8 @@ public class Main extends Application {
             mainWindow.setDuke(duke);
 
             stage.setTitle("Duke");
-            stage.setResizable(false);
-            stage.setMinWidth(WINDOW_WIDTH);
-            stage.setMinHeight(WINDOW_HEIGHT);
+            stage.setMinWidth(MINIMUM_WINDOW_WIDTH);
+            stage.setMinHeight(MINIMUM_WINDOW_HEIGHT);
             stage.setScene(new Scene(mainLayout));
             stage.show();
         } catch (IOException exception) {
