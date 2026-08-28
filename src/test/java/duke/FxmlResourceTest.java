@@ -1,7 +1,8 @@
 package duke;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.io.InputStream;
 import java.util.Objects;
@@ -34,6 +35,17 @@ class FxmlResourceTest {
         assertAnchor(findElement(mainWindow, "ScrollPane"), "left", "0.0");
         assertAnchor(findElement(mainWindow, "ScrollPane"), "right", "0.0");
         assertAnchor(findElement(mainWindow, "ScrollPane"), "top", "0.0");
+    }
+
+    @Test
+    void fxmlResources_linkToAvailableStylesheets() throws Exception {
+        Document mainWindow = parseResource("/view/MainWindow.fxml");
+        Document dialogBox = parseResource("/view/DialogBox.fxml");
+
+        assertEquals("@../css/main.css", findElement(mainWindow, "URL").getAttribute("value"));
+        assertEquals("@../css/dialog-box.css", findElement(dialogBox, "URL").getAttribute("value"));
+        assertNotNull(getClass().getResource("/css/main.css"));
+        assertNotNull(getClass().getResource("/css/dialog-box.css"));
     }
 
     private Document parseResource(String resourcePath) throws Exception {
