@@ -1,7 +1,13 @@
 package duke;
 
+import java.io.IOException;
+import java.util.Collections;
+import java.util.Objects;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
@@ -14,23 +20,15 @@ import javafx.scene.layout.HBox;
  */
 public class DialogBox extends HBox {
 
-    private static final double AVATAR_SIZE = 100.0;
+    @FXML
+    private Label dialog;
+    @FXML
+    private ImageView displayPicture;
 
-    /**
-     * Creates a dialog box containing a message and its avatar.
-     *
-     * @param message the message to display.
-     * @param image the avatar image to display.
-     */
-    public DialogBox(String message, Image image) {
-        Label text = new Label(message);
-        ImageView displayPicture = new ImageView(image);
-
-        text.setWrapText(true);
-        displayPicture.setFitWidth(AVATAR_SIZE);
-        displayPicture.setFitHeight(AVATAR_SIZE);
-        setAlignment(Pos.TOP_RIGHT);
-        getChildren().addAll(text, displayPicture);
+    private DialogBox(String text, Image image) {
+        loadDialogBoxView();
+        dialog.setText(text);
+        displayPicture.setImage(image);
     }
 
     /**
@@ -57,10 +55,23 @@ public class DialogBox extends HBox {
         return dialogBox;
     }
 
+    private void loadDialogBoxView() {
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                Objects.requireNonNull(MainWindow.class.getResource("/view/DialogBox.fxml")));
+        fxmlLoader.setController(this);
+        fxmlLoader.setRoot(this);
+
+        try {
+            fxmlLoader.load();
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to load the dialog box view", exception);
+        }
+    }
+
     private void flip() {
-        setAlignment(Pos.TOP_LEFT);
         ObservableList<Node> children = FXCollections.observableArrayList(getChildren());
-        FXCollections.reverse(children);
+        Collections.reverse(children);
         getChildren().setAll(children);
+        setAlignment(Pos.TOP_LEFT);
     }
 }
