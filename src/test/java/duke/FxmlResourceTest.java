@@ -48,6 +48,18 @@ class FxmlResourceTest {
         assertNotNull(getClass().getResource("/css/dialog-box.css"));
     }
 
+    @Test
+    void views_includeTheConfiguredPersonalizationTweaks() throws Exception {
+        Document mainWindow = parseResource("/view/MainWindow.fxml");
+        Document dialogBox = parseResource("/view/DialogBox.fxml");
+
+        assertEquals("Type here...", findElement(mainWindow, "TextField").getAttribute("promptText"));
+        Element circle = findElement(dialogBox, "Circle");
+        assertEquals("49.5", circle.getAttribute("radius"));
+        assertEquals("49.5", circle.getAttribute("centerX"));
+        assertEquals("49.5", circle.getAttribute("centerY"));
+    }
+
     private Document parseResource(String resourcePath) throws Exception {
         try (InputStream resourceStream = Objects.requireNonNull(
                 getClass().getResourceAsStream(resourcePath))) {
