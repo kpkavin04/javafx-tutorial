@@ -28,6 +28,10 @@ dependencies {
     implementation("org.openjfx:javafx-graphics:${javaFxVersion}:win")
     implementation("org.openjfx:javafx-graphics:${javaFxVersion}:mac")
     implementation("org.openjfx:javafx-graphics:${javaFxVersion}:linux")
+
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 application {
@@ -43,4 +47,8 @@ java {
 shadowJar {
     archiveBaseName = "javafx-tutorial-duke"
     archiveClassifier = null
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }

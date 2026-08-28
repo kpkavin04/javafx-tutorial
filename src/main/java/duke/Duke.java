@@ -1,7 +1,7 @@
 package duke;
 
 /**
- * Provides the original console application entry point.
+ * Provides chat responses for the Duke application.
  */
 public class Duke {
 
@@ -12,5 +12,15 @@ public class Duke {
      */
     public static void main(String[] args) {
         System.out.println("Hello!");
+    }
+
+    /**
+     * Generates a response for the user's chat message.
+     *
+     * @param input the user's chat message.
+     * @return Duke's response to the message.
+     */
+    public String getResponse(String input) {
+        return "Duke heard: " + input;
     }
 }
